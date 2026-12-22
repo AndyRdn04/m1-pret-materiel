@@ -6,9 +6,9 @@
 | **Nom et prénom** | RAMANAMIDONA Andy Rodick Roberto |
 | **Date** | 22/12/26 |
 | **Durée réelle** | 1h30 |
-| **Dépôt public** |  |
+| **Dépôt public** | https://github.com/AndyRdn04/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
-| **Dernier commit** |  |
+| **Dernier commit** | Rendu séance 1 22/12/26 21:08 |
 
 ---
 
