@@ -19,11 +19,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Compétence | 1 | 2 | 3 | 4 |
 | :---- | :---- | :---- | :---- | :---- |
-| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☐ |
-| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | ☐ |
-| Requêtes préparées | ☐ | ☐ | ☐ | ☐ |
-| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☐ |
-| Échappement et failles XSS | ☐ | ☐ | ☐ | ☐ |
+| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | . | ☐ |
+| Connexion et requêtes avec PDO | ☐ | . | ☐ | ☐ |
+| Requêtes préparées | ☐ | ☐ | . | ☐ |
+| Traitement d'un formulaire POST | ☐ | ☐ | . | ☐ |
+| Échappement et failles XSS | ☐ | . | ☐ | ☐ |
 
 ---
 
@@ -31,8 +31,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 | :---- | :---- | :---- | :---- | :---- |
-|  | 1 |  |  |  |
-|  | 2 |  |  |  |
+|  | 1 | quelque recherche avant de commencer puis completion des 3 fichier |  |  |
+|  | 2 | rajout de php dans liste pour automatiser le tableau |  |  |
 |  | 3 |  |  |  |
 |  | 4 |  |  |  |
 |  | 5 |  |  |  |
@@ -43,11 +43,17 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 1 : quelle différence de comportement entre `php init.php` lancé une première fois et une seconde fois ? Quel rôle joue `PDO::ERRMODE_EXCEPTION` ? Pourquoi le fichier `.sqlite` n'est-il pas versionné ?**
 
-> Réponse :
+> Réponse :La premiere fois php vas encore cree les donner puis les mettre dans data mais la seconde fois le ficher est deja cree donc il ne fait que lire,
+> 
+> Il demande à PDO de lever une PDOException dès qu'une opération SQL échoue
+> 
+> car il est generer par init.php et schema.sql
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
-> Réponse :
+> Réponse : il n'y a pas de difference mais `<?=` est plus soulent utiliser
+> 
+> pour le convertire en entier
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 

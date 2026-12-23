@@ -1,3 +1,11 @@
+<?php
+require __DIR__ . '/inc/db.php';
+
+$pdo = connecter();
+$equipements = $pdo->___('SELECT * FROM equipements ORDER BY reference')->___();
+?>
+
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -34,28 +42,17 @@
             <th>Référence</th><th>Désignation</th><th>État</th><th>Action</th>
           </tr>
         </thead>
-        <tbody>
-          <tr>
-            <td>VP-001</td><td>Vidéoprojecteur</td>
-            <td><span class="badge text-bg-success">Disponible</span></td>
-            <td><a class="btn btn-sm btn-outline-primary" href="detail.php">Voir</a></td>
-          </tr>
-          <tr>
-            <td>PC-001</td><td>Ordinateur portable</td>
-            <td><span class="badge text-bg-warning">Emprunté</span></td>
-            <td><a class="btn btn-sm btn-outline-primary" href="detail.php">Voir</a></td>
-          </tr>
-          <tr>
-            <td>CAM-001</td><td>Caméra</td>
-            <td><span class="badge text-bg-success">Disponible</span></td>
-            <td><a class="btn btn-sm btn-outline-primary" href="detail.php">Voir</a></td>
-          </tr>
-          <tr>
-            <td>MIC-001</td><td>Microphone sans fil</td>
-            <td><span class="badge text-bg-danger">En maintenance</span></td>
-            <td><a class="btn btn-sm btn-outline-primary" href="detail.php">Voir</a></td>
-          </tr>
-        </tbody>
+          <tbody>
+          <?php foreach ($equipements as $eq): ?>
+              <tr>
+                  <td><?= e($eq['reference']) ?></td>
+                  <td><?= e($eq['designation']) ?></td>
+                  <td><?= e($eq['etat']) ?></td>
+                  <td><a class="btn btn-sm btn-outline-primary" href="detail.php?id=<?= (int) $eq['id'] ?>">Voir</a></td>
+              </tr>
+          <?php endforeach; ?>
+          </tbody>
+
       </table>
     </div>
   </main>
